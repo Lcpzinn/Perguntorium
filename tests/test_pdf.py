@@ -53,6 +53,18 @@ def test_layout_preserva_tamanho_poker_quando_ele_cabe():
     assert layout["card_height"] == pytest.approx(CARD_HEIGHT_MM * mm)
 
 
+def test_layout_redimensiona_conjunto_de_cinco_quando_poker_nao_cabe():
+    items = [
+        {"title": f"Aluno {numero}", "text": "Resposta breve"}
+        for numero in range(1, 6)
+    ]
+
+    layout = _find_layout(items)
+
+    assert layout["card_width"] < CARD_WIDTH_MM * mm
+    assert layout["card_height"] > CARD_HEIGHT_MM * mm
+
+
 def test_gerar_pdf_cria_arquivo(tmp_path, banco_exemplo):
     distribuicao = {
         "alunos": [

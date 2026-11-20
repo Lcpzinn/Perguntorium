@@ -25,6 +25,26 @@ No diretório do projeto, instale as dependências:
 
 ## Como usar
 
+### Usar a interface web local
+
+Instale as dependências e execute:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+python webapp.py
+```
+
+Abra `http://127.0.0.1:5000` no navegador. O endereço atende somente ao computador local.
+Também é possível enviar bancos JSON pela página, informar os dados da turma e baixar o PDF.
+
+Para usar o nome local `http://perguntorium.local:5000`, execute o PowerShell como administrador e adicione esta linha ao arquivo de hosts do Windows:
+
+```text
+127.0.0.1 perguntorium.local
+```
+
+Em seguida, mantenha o servidor iniciado e abra `http://perguntorium.local:5000`.
+
 ### Executar a CLI em uma linha
 
 ```powershell
@@ -67,4 +87,6 @@ Também aceita a forma tradicional:
 - `src/perguntorium/distribuicao.py`: regras de distribuição
 - `src/perguntorium/pdf.py`: geração do PDF
 - `src/perguntorium/cli.py`: interface de linha de comando
+- `src/perguntorium/web.py`: interface web local com FastAPI
+- `webapp.py`: ponto de entrada da interface web
 - `tests/`: testes automatizados

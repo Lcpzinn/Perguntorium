@@ -35,14 +35,13 @@ def _measure_layout(items, columns, font_size):
     rows = math.ceil(len(items) / columns)
     area_width = A4[0] - 2 * PAGE_MARGIN
     area_height = A4[1] - 2 * PAGE_MARGIN - PAGE_TITLE_HEIGHT
-    cell_width = (area_width - (columns - 1) * CARD_GAP) / columns
-    cell_height = (area_height - (rows - 1) * CARD_GAP) / rows
-    card_width = cell_width
-    card_height = cell_height
 
     poker_width = CARD_WIDTH_MM * mm
     poker_height = CARD_HEIGHT_MM * mm
-    if cell_width >= poker_width and cell_height >= poker_height:
+    poker_used_width = columns * poker_width + (columns - 1) * CARD_GAP
+    poker_used_height = rows * poker_height + (rows - 1) * CARD_GAP
+
+    if poker_used_width <= area_width and poker_used_height <= area_height:
         cabem_no_tamanho_original = all(
             _make_paragraph(item["text"], font_size).wrap(
                 poker_width - 8 * mm,
@@ -51,8 +50,17 @@ def _measure_layout(items, columns, font_size):
             for item in items
         )
         if cabem_no_tamanho_original:
-            card_width = poker_width
-            card_height = poker_height
+            return {
+                "columns": columns,
+                "card_width": poker_width,
+                "card_height": poker_height,
+                "font_size": font_size,
+            }
+
+    cell_width = (area_width - (columns - 1) * CARD_GAP) / columns
+    cell_height = (area_height - (rows - 1) * CARD_GAP) / rows
+    card_width = cell_width
+    card_height = cell_height
 
     text_width = card_width - 8 * mm
     text_height = card_height - 18 * mm

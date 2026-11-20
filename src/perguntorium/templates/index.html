@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Perguntorium</title>
+    <style>
+        :root {
+            --azul: #2453a6;
+            --azul-escuro: #173b7a;
+            --azul-claro: #edf4ff;
+            --verde: #23856d;
+            --texto: #1f2937;
+            --cinza: #667085;
+            --borda: #d6deea;
+            --fundo: #f4f7fb;
+            --branco: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            color: var(--texto);
+            background: var(--fundo);
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.5;
+        }
+
+        .topo {
+            background: var(--azul-escuro);
+            color: var(--branco);
+            padding: 28px 20px;
+        }
+
+        .topo__conteudo,
+        .pagina {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .topo h1 {
+            margin: 0 0 6px;
+            font-size: 38px;
+            line-height: 1.1;
+        }
+
+        .topo p {
+            margin: 0;
+            opacity: 0.92;
+        }
+
+        .pagina {
+            padding: 32px 20px 48px;
+        }
+
+        .aviso {
+            margin-bottom: 20px;
+            padding: 14px 16px;
+            border: 1px solid #efb5b5;
+            border-left-width: 5px;
+            border-radius: 8px;
+            background: #fff5f5;
+            color: #8f1d1d;
+        }
+
+        .como-funciona {
+            margin-bottom: 24px;
+            padding: 22px;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            background: var(--branco);
+        }
+
+        .como-funciona h2,
+        .configuracao h2 {
+            margin-top: 0;
+        }
+
+        .passos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+        .passo {
+            padding: 16px;
+            border-radius: 8px;
+            background: var(--azul-claro);
+        }
+
+        .passo__numero {
+            display: inline-grid;
+            width: 30px;
+            height: 30px;
+            margin-bottom: 8px;
+            place-items: center;
+            border-radius: 50%;
+            background: var(--azul);
+            color: var(--branco);
+            font-weight: 700;
+        }
+
+        .passo strong {
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .configuracao {
+            padding: 24px;
+            border: 1px solid var(--borda);
+            border-radius: 12px;
+            background: var(--branco);
+        }
+
+        fieldset {
+            margin: 0 0 22px;
+            padding: 0;
+            border: 0;
+        }
+
+        legend {
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .opcoes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .opcao {
+            display: block;
+            padding: 16px;
+            border: 2px solid var(--borda);
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .opcao:has(input:checked) {
+            border-color: var(--azul);
+            background: var(--azul-claro);
+        }
+
+        .opcao input {
+            margin-right: 8px;
+        }
+
+        .opcao strong,
+        .opcao small {
+            display: block;
+        }
+
+        .opcao small {
+            margin-top: 4px;
+            color: var(--cinza);
+        }
+
+        .exemplo {
+            margin: 0 0 18px;
+            padding: 16px;
+            border-radius: 8px;
+            background: #f8fafc;
+            border: 1px solid var(--borda);
+        }
+
+        .exemplo a {
+            color: var(--azul);
+            font-weight: 700;
+        }
+
+        .arquivo {
+            display: block;
+        }
+
+        input[type="file"],
+        input[type="number"] {
+            width: 100%;
+            min-height: 44px;
+            margin-top: 6px;
+            padding: 9px 12px;
+            border: 1px solid var(--borda);
+            border-radius: 7px;
+            background: var(--branco);
+            color: var(--texto);
+            font-size: 16px;
+        }
+
+        .campos {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 18px 0 22px;
+        }
+
+        .campo label {
+            font-weight: 700;
+        }
+
+        .campo small {
+            display: block;
+            color: var(--cinza);
+        }
+
+        .botao {
+            width: 100%;
+            min-height: 50px;
+            border: 0;
+            border-radius: 8px;
+            background: var(--verde);
+            color: var(--branco);
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .botao:hover {
+            background: #196b58;
+        }
+
+        @media (max-width: 700px) {
+            .topo h1 { font-size: 32px; }
+            .passos,
+            .opcoes,
+            .campos {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="topo">
+        <div class="topo__conteudo">
+            <h1>Perguntorium</h1>
+            <p>Prepare cards de respostas e o gabarito para uma atividade em sala de aula.</p>
+        </div>
+    </header>
+
+    <main class="pagina">
+        {% if erro %}
+            <p class="aviso" role="alert"><strong>Não foi possível gerar o PDF:</strong> {{ erro }}</p>
+        {% endif %}
+
+        <section class="como-funciona" aria-labelledby="titulo-como">
+            <h2 id="titulo-como">Como funciona o jogo</h2>
+            <ol class="passos">
+                <li class="passo">
+                    <span class="passo__numero">1</span>
+                    <strong>O professor pergunta</strong>
+                    Leia cada pergunta em voz alta para a turma.
+                </li>
+                <li class="passo">
+                    <span class="passo__numero">2</span>
+                    <strong>Os alunos procuram</strong>
+                    Cada aluno procura a resposta nos cards que recebeu e fala em voz alta.
+                </li>
+                <li class="passo">
+                    <span class="passo__numero">3</span>
+                    <strong>Confira no gabarito</strong>
+                    Use a pergunta e a resposta corretas para explicar o conteúdo.
+                </li>
+            </ol>
+        </section>
+
+        <section class="configuracao" aria-labelledby="titulo-configuracao">
+            <h2 id="titulo-configuracao">Preparar atividade</h2>
+            <form action="/gerar" method="post" enctype="multipart/form-data">
+                <fieldset>
+                    <legend>1. Escolha o banco de questões</legend>
+                    <div class="opcoes">
+                        <label class="opcao">
+                            <input type="radio" name="banco" value="exemplo" checked>
+                            <strong>Usar exemplo pronto</strong>
+                            <small>Química: misturas homogêneas e heterogêneas.</small>
+                        </label>
+                        <label class="opcao">
+                            <input type="radio" name="banco" value="proprio">
+                            <strong>Enviar minhas perguntas</strong>
+                            <small>Envie um ou mais arquivos JSON no formato compatível.</small>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="exemplo">
+                    <strong>Arquivo de exemplo:</strong>
+                    <a href="/banco-exemplo" download>Baixar JSON de exemplo</a>
+                    <span> — contém 30 perguntas e respostas.</span>
+                </div>
+
+                <label class="arquivo">
+                    Arquivos JSON próprios:
+                    <input type="file" name="arquivos" accept=".json,application/json" multiple>
+                </label>
+
+                <div class="campos">
+                    <div class="campo">
+                        <label for="alunos">Quantidade de alunos</label>
+                        <input id="alunos" type="number" name="alunos" min="1" required>
+                        <small>Informe o total da turma.</small>
+                    </div>
+                    <div class="campo">
+                        <label for="cards">Cards por aluno</label>
+                        <input id="cards" type="number" name="cards_por_aluno" min="5" value="5" required>
+                        <small>Mínimo recomendado: 5 cards.</small>
+                    </div>
+                </div>
+
+                <button class="botao" type="submit">Download PDF</button>
+            </form>
+        </section>
+    </main>
+</body>
+</html>
