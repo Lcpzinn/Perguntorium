@@ -9,6 +9,9 @@ from .cli import executar_atividade
 from .distribuicao import CoberturaInsuficienteError
 
 
+TAMANHO_MAXIMO_UPLOAD_BYTES = 5 * 1024 * 1024
+
+
 def criar_aplicacao():
     app = FastAPI(title="Perguntorium")
     raiz_projeto = Path(__file__).resolve().parents[2]
@@ -108,9 +111,20 @@ def criar_aplicacao():
                     caminhos.append(banco_exemplo)
                 else:
                     for indice, arquivo_envio in enumerate(arquivos_validos, start=1):
-                        nome = arquivo_envio.filename or f"banco_{indice}.json"
-                        caminho = diretorio / nome
                         conteudo = await arquivo_envio.read()
+                        if len(conteudo) > TAMANHO_MAXIMO_UPLOAD_BYTES:
+                            return templates.TemplateResponse(
+                                request=request,
+                                name="index.html",
+                                context={
+                                    "erro":
+                                        "Cada banco JSON deve ter até 5 MB.",
+                                },
+                                status_code=413,
+                            )
+
+                        nome = f"banco_{indice}.json"
+                        caminho = diretorio / nome
                         caminho.write_bytes(conteudo)
                         caminhos.append(caminho)
 

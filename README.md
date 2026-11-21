@@ -20,7 +20,7 @@ O software lê um ou mais bancos de questões em JSON, distribui respostas aleat
 No diretório do projeto, instale as dependências:
 
 ```powershell
-"C:/Users/Projeto ciências/AppData/Local/Python/pythoncore-3.14-64/python.exe" -m pip install -r requirements.txt
+python -m pip install --require-hashes -r requirements.txt
 ```
 
 ## Como usar

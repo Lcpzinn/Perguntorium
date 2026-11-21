@@ -109,3 +109,48 @@ def test_rejeita_envio_sem_arquivo(cliente):
 
     assert resposta.status_code == 400
     assert "Selecione pelo menos" in resposta.text
+
+
+def test_ignora_nome_de_arquivo_fornecido_pelo_cliente(cliente):
+    caminho = Path(__file__).resolve().parents[1] / "cards_quimica_misturas.json"
+    conteudo = caminho.read_bytes()
+
+    resposta = cliente.post(
+        "/gerar",
+        data={
+            "banco": "proprio",
+            "alunos": "6",
+            "cards_por_aluno": "5",
+        },
+        files={
+            "arquivos": (
+                "../../banco_perigoso.json",
+                conteudo,
+                "application/json",
+            ),
+        },
+    )
+
+    assert resposta.status_code == 200
+    assert resposta.content.startswith(b"%PDF")
+
+
+def test_rejeita_upload_maior_que_o_limite(cliente):
+    resposta = cliente.post(
+        "/gerar",
+        data={
+            "banco": "proprio",
+            "alunos": "6",
+            "cards_por_aluno": "5",
+        },
+        files={
+            "arquivos": (
+                "grande.json",
+                b" " * (5 * 1024 * 1024 + 1),
+                "application/json",
+            ),
+        },
+    )
+
+    assert resposta.status_code == 413
+    assert "até 5 MB" in resposta.text
