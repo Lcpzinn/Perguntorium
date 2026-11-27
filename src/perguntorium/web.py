@@ -14,8 +14,7 @@ TAMANHO_MAXIMO_UPLOAD_BYTES = 5 * 1024 * 1024
 
 def criar_aplicacao():
     app = FastAPI(title="Perguntorium")
-    raiz_projeto = Path(__file__).resolve().parents[2]
-    banco_exemplo = raiz_projeto / "cards_quimica_misturas.json"
+    banco_exemplo = Path(__file__).parent / "data" / "cards_quimica_misturas.json"
     templates = Jinja2Templates(directory=str(Path(__file__).parent / "templates"))
 
     @app.get("/", response_class=HTMLResponse)
@@ -163,3 +162,15 @@ def criar_aplicacao():
             )
 
     return app
+
+
+def iniciar():
+    import os
+
+    import uvicorn
+
+    porta = int(os.environ.get("PORT", "5000"))
+    uvicorn.run(app, host="0.0.0.0", port=porta)
+
+
+app = criar_aplicacao()

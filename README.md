@@ -20,7 +20,7 @@ O software lê um ou mais bancos de questões em JSON, distribui respostas aleat
 No diretório do projeto, instale as dependências:
 
 ```powershell
-python -m pip install --require-hashes -r requirements.txt
+python -m pip install -e ".[dev]"
 ```
 
 ## Como usar
@@ -31,7 +31,7 @@ Instale as dependências e execute:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-python webapp.py
+perguntorium-web
 ```
 
 Abra `http://127.0.0.1:5000` no navegador. O endereço atende somente ao computador local.
