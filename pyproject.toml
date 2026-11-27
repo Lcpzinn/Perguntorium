@@ -26,6 +26,9 @@ dev = [
 perguntorium = "perguntorium.cli:main"
 perguntorium-web = "perguntorium.web:iniciar"
 
+[tool.fastapi]
+entrypoint = "perguntorium.web:app"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 
